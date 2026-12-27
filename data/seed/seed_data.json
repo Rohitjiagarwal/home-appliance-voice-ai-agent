@@ -1,0 +1,108 @@
+{
+  "time_slots": [
+    "09:00-11:00",
+    "11:00-13:00",
+    "14:00-16:00",
+    "16:00-18:00"
+  ],
+  "technicians": [
+    {
+      "technician_id": "TECH-01",
+      "name": "Rajesh Kumar",
+      "phone": "+91-90000-10001",
+      "zone": "South Bengaluru",
+      "skills": ["AC", "Refrigerator", "Washing Machine"],
+      "active": true
+    },
+    {
+      "technician_id": "TECH-02",
+      "name": "Suresh Nair",
+      "phone": "+91-90000-10002",
+      "zone": "East Bengaluru",
+      "skills": ["Microwave", "Washing Machine", "Water Purifier"],
+      "active": true
+    },
+    {
+      "technician_id": "TECH-03",
+      "name": "Amit Verma",
+      "phone": "+91-90000-10003",
+      "zone": "Central Bengaluru",
+      "skills": ["AC", "Refrigerator", "Microwave"],
+      "active": true
+    }
+  ],
+  "customers": [
+    {"customer_id": "CUST-001", "name": "Priya Sharma", "phone": "+91-90000-20001", "language": "en", "address": "12, 4th Cross, Jayanagar", "do_not_call": false},
+    {"customer_id": "CUST-002", "name": "Rohan Mehta", "phone": "+91-90000-20002", "language": "hi", "address": "Flat 302, Green Park Residency, Marathahalli", "do_not_call": false},
+    {"customer_id": "CUST-003", "name": "Anita Desai", "phone": "+91-90000-20003", "language": "en", "address": "88, BTM Layout 2nd Stage", "do_not_call": false},
+    {"customer_id": "CUST-004", "name": "Vikram Singh", "phone": "+91-90000-20004", "language": "en", "address": "19, Brookefield Main Road", "do_not_call": false},
+    {"customer_id": "CUST-005", "name": "Deepa Joshi", "phone": "+91-90000-20005", "language": "hi", "address": "204, Indiranagar 100 Feet Road", "do_not_call": false},
+    {"customer_id": "CUST-006", "name": "Arjun Rao", "phone": "+91-90000-20006", "language": "en", "address": "56, JP Nagar 6th Phase", "do_not_call": false},
+    {"customer_id": "CUST-007", "name": "Meera Kulkarni", "phone": "+91-90000-20007", "language": "en", "address": "71, Bellandur Lake Road", "do_not_call": false},
+    {"customer_id": "CUST-008", "name": "Sanjay Gupta", "phone": "+91-90000-20008", "language": "en", "address": "41, MG Road Residency", "do_not_call": false},
+    {"customer_id": "CUST-009", "name": "Neha Kapoor", "phone": "+91-90000-20009", "language": "en", "address": "9, Koramangala 6th Block", "do_not_call": false},
+    {"customer_id": "CUST-010", "name": "Manoj Tiwari", "phone": "+91-90000-20010", "language": "en", "address": "14, Ulsoor Lake View", "do_not_call": false},
+    {"customer_id": "CUST-W01", "name": "Kavita Iyer", "phone": "+91-90000-30001", "language": "en", "address": "27, Koramangala 4th Block", "do_not_call": false},
+    {"customer_id": "CUST-W02", "name": "Siddharth Bose", "phone": "+91-90000-30002", "language": "en", "address": "63, Whitefield Main Road", "do_not_call": false},
+    {"customer_id": "CUST-W03", "name": "Pooja Verma", "phone": "+91-90000-30003", "language": "hi", "address": "15, HSR Layout Sector 2", "do_not_call": false},
+    {"customer_id": "CUST-W04", "name": "Imran Shaikh", "phone": "+91-90000-30004", "language": "en", "address": "8, Sarjapur Road", "do_not_call": false}
+  ],
+  "visits": [
+    {"visit_id": "VIS-001", "customer_id": "CUST-001", "appliance_type": "AC", "scheduled_slot": "09:00-11:00", "assigned_technician_id": "TECH-01", "status": "scheduled", "notes": "Initial booking: AC not cooling"},
+    {"visit_id": "VIS-002", "customer_id": "CUST-002", "appliance_type": "Water Purifier", "scheduled_slot": "09:00-11:00", "assigned_technician_id": "TECH-02", "status": "scheduled", "notes": "Initial booking: RO water leakage"},
+    {"visit_id": "VIS-003", "customer_id": "CUST-003", "appliance_type": "Washing Machine", "scheduled_slot": "11:00-13:00", "assigned_technician_id": "TECH-01", "status": "scheduled", "notes": "Initial booking: Drain pump noise"},
+    {"visit_id": "VIS-004", "customer_id": "CUST-004", "appliance_type": "Microwave", "scheduled_slot": "11:00-13:00", "assigned_technician_id": "TECH-02", "status": "scheduled", "notes": "Initial booking: Not heating evenly"},
+    {"visit_id": "VIS-005", "customer_id": "CUST-005", "appliance_type": "AC", "scheduled_slot": "11:00-13:00", "assigned_technician_id": "TECH-03", "status": "scheduled", "notes": "Initial booking: Weak airflow"},
+    {"visit_id": "VIS-006", "customer_id": "CUST-006", "appliance_type": "Refrigerator", "scheduled_slot": "14:00-16:00", "assigned_technician_id": "TECH-01", "status": "scheduled", "notes": "Initial booking: Cooling issue"},
+    {"visit_id": "VIS-007", "customer_id": "CUST-007", "appliance_type": "Washing Machine", "scheduled_slot": "14:00-16:00", "assigned_technician_id": "TECH-02", "status": "scheduled", "notes": "Initial booking: Spin cycle stops"},
+    {"visit_id": "VIS-008", "customer_id": "CUST-008", "appliance_type": "Microwave", "scheduled_slot": "14:00-16:00", "assigned_technician_id": "TECH-03", "status": "scheduled", "notes": "Initial booking: Strange odor"},
+    {"visit_id": "VIS-009", "customer_id": "CUST-009", "appliance_type": "AC", "scheduled_slot": "16:00-18:00", "assigned_technician_id": "TECH-01", "status": "scheduled", "notes": "Initial booking: Service checkup"},
+    {"visit_id": "VIS-010", "customer_id": "CUST-010", "appliance_type": "Refrigerator", "scheduled_slot": "16:00-18:00", "assigned_technician_id": "TECH-03", "status": "scheduled", "notes": "Initial booking: Freezer frost buildup"}
+  ],
+  "waiting_list": [
+    {
+      "waitlist_id": "WL-01",
+      "customer_id": "CUST-W01",
+      "appliance_type": "Washing Machine",
+      "issue_summary": "Water not draining after rinse cycle",
+      "landmark": "Near Sony World Signal, Koramangala",
+      "preferred_slot": "11:00-13:00",
+      "flexible_slots": ["14:00-16:00"],
+      "priority": 1,
+      "status": "waiting"
+    },
+    {
+      "waitlist_id": "WL-02",
+      "customer_id": "CUST-W02",
+      "appliance_type": "Microwave",
+      "issue_summary": "Turntable stopped rotating",
+      "landmark": "Opposite Forum Shantiniketan Gate 1",
+      "preferred_slot": "11:00-13:00",
+      "flexible_slots": ["16:00-18:00"],
+      "priority": 2,
+      "status": "waiting"
+    },
+    {
+      "waitlist_id": "WL-03",
+      "customer_id": "CUST-W03",
+      "appliance_type": "AC",
+      "issue_summary": "AC se hawa thandi nahi aa rahi, remote error E1",
+      "landmark": "HSR BDA Complex ke saamne",
+      "preferred_slot": "16:00-18:00",
+      "flexible_slots": ["14:00-16:00"],
+      "priority": 3,
+      "status": "waiting"
+    },
+    {
+      "waitlist_id": "WL-04",
+      "customer_id": "CUST-W04",
+      "appliance_type": "Water Purifier",
+      "issue_summary": "TDS level high and slow water output",
+      "landmark": "Next to Wipro Corporate Gate",
+      "preferred_slot": "09:00-11:00",
+      "flexible_slots": [],
+      "priority": 4,
+      "status": "waiting"
+    }
+  ]
+}

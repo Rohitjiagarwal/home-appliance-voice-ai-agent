@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: voice-agent-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: voiceagent
+      POSTGRES_PASSWORD: voiceagent_dev
+      POSTGRES_DB: repair_service
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/postgres/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voiceagent -d repair_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    image: mongo:7
+    container_name: voice-agent-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: voiceagent
+      MONGO_INITDB_ROOT_PASSWORD: voiceagent_dev
+      MONGO_INITDB_DATABASE: repair_service
+    ports:
+      # Exposed on 27018 to avoid clashing with any local host mongod service on 27017.
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  mongo_data:

@@ -1,0 +1,46 @@
+# Python environments & caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Packaging & build artifacts
+build/
+dist/
+*.egg-info/
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Local databases, logs & temp files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+tmp/
+temp/
+
+# Editor & OS metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Personal study / prep docs (not needed for assignment submission)
+docs/COMPLETE_BEGINNER_TO_ADVANCED_GUIDE.html
+docs/COMPLETE_BEGINNER_TO_ADVANCED_GUIDE.pdf
+docs/DEMO_VIDEO_SCRIPT_3MIN.md
+docs/INTERVIEW_GUIDE_20MIN.md

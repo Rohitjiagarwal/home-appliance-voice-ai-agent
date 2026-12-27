@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice AI Repair Agent — Interactive Dual-UI Simulator</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Voice AI Repair Agent — Live Dual-UI Simulator</h1>
+        <div class="brand-sub">Customer Phone Simulator &harr; Real LangGraph Multi-Agent Workflow</div>
+      </div>
+    </div>
+
+    <div class="header-badges" id="configBadges">
+      <span class="badge badge-blue" id="badgeLlm">LLM: mock</span>
+      <span class="badge badge-slate" id="badgeDb">DB: memory</span>
+      <span class="badge badge-slate" id="badgeDate">Date: —</span>
+    </div>
+
+    <div class="header-actions">
+      <label class="speed-control" title="Animation delay between LangGraph nodes">
+        <span>Speed</span>
+        <select id="speedSelect">
+          <option value="slow">Slow</option>
+          <option value="normal" selected>Normal</option>
+          <option value="fast">Fast</option>
+          <option value="instant">Instant</option>
+        </select>
+      </label>
+      <button class="btn btn-outline" id="btnWaitlist" title="Promote waiting-list customers into freed slots">Fill Waitlist</button>
+      <button class="btn btn-primary" id="btnRunBatch" title="Reset and stream all 10 simulated visits + waitlist">Run All 10 Calls</button>
+      <button class="btn btn-ghost" id="btnReset" title="Reset sandbox to initial 10 visits + 4 waitlist">Reset</button>
+    </div>
+  </header>
+
+  <section class="metrics-strip" id="metricsStrip">
+    <div class="metric-card">
+      <span class="metric-label">Calls Run</span>
+      <strong class="metric-val" id="mCallsRun">0</strong>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Confirmed Visits</span>
+      <strong class="metric-val text-emerald" id="mConfirmed">0</strong>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Waitlist Promoted</span>
+      <strong class="metric-val text-blue" id="mPromoted">0 / 4</strong>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Human Handoffs</span>
+      <strong class="metric-val text-amber" id="mHandoffs">0</strong>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">DND Flags</span>
+      <strong class="metric-val text-red" id="mDnd">0</strong>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Double Bookings</span>
+      <strong class="metric-val text-emerald" id="mDouble">0</strong>
+    </div>
+  </section>
+
+  <div class="toast-bar hidden" id="toastBar"></div>
+
+  <main class="workspace">
+    <!-- ==================== LEFT PANE: CUSTOMER PHONE UI ==================== -->
+    <section class="pane pane-customer">
+      <div class="pane-head">
+        <div>
+          <span class="pane-kicker">Customer Side</span>
+          <h2>Interactive Phone Simulator</h2>
+        </div>
+        <span class="status-pill" id="callStatePill">Idle</span>
+      </div>
+
+      <div class="visit-picker">
+        <label for="visitSelect">Choose Tomorrow's Visit (Act as this Customer):</label>
+        <div class="visit-picker-row">
+          <select id="visitSelect"></select>
+        </div>
+        <div class="visit-meta" id="visitMeta"></div>
+      </div>
+
+      <div class="phone-shell">
+        <div class="phone-notch-bar">
+          <span class="phone-time">9:41</span>
+          <div class="phone-island"></div>
+          <span class="phone-signal">5G &bull; 100%</span>
+        </div>
+
+        <div class="phone-caller" id="phoneCallerHeader">
+          <div class="caller-avatar" id="callerAvatar">HR</div>
+          <div class="caller-info">
+            <div class="caller-name" id="callerName">HomeRepair Support</div>
+            <div class="caller-sub" id="callerSub">Ready to place outbound confirmation call</div>
+          </div>
+          <button class="phone-mini-btn hidden" id="btnHangup" title="Cancel / reset current call">End</button>
+        </div>
+
+        <div class="phone-screen" id="phoneTranscript">
+          <div class="empty-phone">
+            <div class="empty-phone-icon">📞</div>
+            <p>Click <strong>Receive Confirmation Call</strong> below to start the IVR flow, or pick any of the <strong>8 Test Scenarios</strong> underneath.</p>
+          </div>
+        </div>
+
+        <div class="phone-controls" id="phoneControls">
+          <!-- Populated dynamically by app.js based on phase: idle | ringing | awaiting_reply | completed -->
+        </div>
+      </div>
+
+      <div class="presets-box">
+        <div class="presets-head">
+          <div>
+            <strong>All 8 Required Test Cases</strong>
+            <span class="presets-sub">One-click permutations</span>
+          </div>
+          <label class="toggle-chip" title="Reset DB before running a test case so Case 5 always sees 11:00-13:00 full">
+            <input type="checkbox" id="chkFreshPreset" checked />
+            <span>Fresh DB snapshot</span>
+          </label>
+        </div>
+        <div class="presets-grid" id="presetsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT PANE: LIVE AGENT CONSOLE ==================== -->
+    <section class="pane pane-agent">
+      <div class="pane-head">
+        <div>
+          <span class="pane-kicker">Agent Side</span>
+          <h2>Live LangGraph Workflow &amp; Ops Console</h2>
+        </div>
+        <span class="live-indicator" id="liveIndicator">
+          <span class="dot"></span>
+          <span id="liveIndicatorText">Standby</span>
+        </span>
+      </div>
+
+      <!-- Live Interactive SVG Graph -->
+      <div class="graph-card">
+        <div class="graph-card-head">
+          <span class="graph-title">Compiled <code>StateGraph</code> Execution Path</span>
+          <span class="graph-hint" id="activePathHint">Waiting for customer interaction…</span>
+        </div>
+
+        <svg id="langgraphSvg" viewBox="0 0 920 278" class="dag-svg" role="img" aria-label="LangGraph live execution flow">
+          <defs>
+            <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+            </marker>
+          </defs>
+
+          <!-- EDGES -->
+          <path id="edge-start-calling" class="dag-edge" d="M 78 136 L 116 136" marker-end="url(#arr-muted)" />
+          <path id="edge-calling-detail" class="dag-edge" d="M 262 114 C 285 114, 290 78, 314 78" marker-end="url(#arr-muted)" />
+          <path id="edge-calling-decision" class="dag-edge" d="M 262 158 C 340 158, 360 198, 520 198 C 542 198, 548 164, 562 156" marker-end="url(#arr-muted)" />
+          <path id="edge-detail-rag" class="dag-edge" d="M 464 62 L 502 62" marker-end="url(#arr-muted)" />
+          <path id="edge-detail-decision" class="dag-edge" d="M 464 96 C 492 96, 514 134, 562 134" marker-end="url(#arr-muted)" />
+          <path id="edge-rag-decision" class="dag-edge" d="M 594 96 C 594 108, 608 108, 616 112" marker-end="url(#arr-muted)" />
+          <path id="edge-decision-handoff" class="dag-edge" d="M 712 116 C 734 116, 738 82, 756 82" marker-end="url(#arr-muted)" />
+          <path id="edge-decision-end" class="dag-edge" d="M 712 156 C 745 156, 770 196, 826 196" marker-end="url(#arr-muted)" />
+          <path id="edge-handoff-end" class="dag-edge" d="M 832 114 C 858 114, 862 146, 862 168" marker-end="url(#arr-muted)" />
+
+          <!-- EDGE LABELS -->
+          <text x="276" y="64" text-anchor="middle" class="edge-lbl">DTMF 1 / 3</text>
+          <text x="415" y="216" text-anchor="middle" class="edge-lbl">DTMF 2 · no_answer · wrong_key · DND</text>
+          <text x="483" y="53" text-anchor="middle" class="edge-lbl">has Q</text>
+          <text x="488" y="132" text-anchor="middle" class="edge-lbl">no Q</text>
+          <text x="726" y="69" text-anchor="middle" class="edge-lbl">handoff</text>
+          <text x="762" y="214" text-anchor="middle" class="edge-lbl">normal end</text>
+
+          <!-- START -->
+          <g class="dag-node" data-node="START" transform="translate(12, 112)">
+            <rect width="66" height="48" rx="24" class="node-pill-start" />
+            <text x="33" y="29" text-anchor="middle" class="node-start-txt">START</text>
+          </g>
+
+          <!-- CALLING AGENT -->
+          <g class="dag-node" id="node-calling_agent" data-node="calling_agent" transform="translate(116, 98)">
+            <rect width="146" height="76" rx="12" class="node-box" />
+            <text x="12" y="22" class="node-step-num">1 · calling_agent</text>
+            <text x="12" y="42" class="node-title">IVR &amp; DTMF Gate</text>
+            <text x="12" y="60" class="node-status-txt" id="nst-calling_agent">idle</text>
+            <circle cx="130" cy="18" r="5" class="node-dot" />
+          </g>
+
+          <!-- DETAIL AGENT -->
+          <g class="dag-node" id="node-detail_agent" data-node="detail_agent" transform="translate(314, 38)">
+            <rect width="150" height="76" rx="12" class="node-box" />
+            <text x="12" y="22" class="node-step-num">2 · detail_agent</text>
+            <text x="12" y="42" class="node-title">EN/HI/Hinglish → JSON</text>
+            <text x="12" y="60" class="node-status-txt" id="nst-detail_agent">idle</text>
+            <circle cx="134" cy="18" r="5" class="node-dot" />
+          </g>
+
+          <!-- RAG NODE -->
+          <g class="dag-node" id="node-rag_node" data-node="rag_node" transform="translate(502, 22)">
+            <rect width="144" height="74" rx="12" class="node-box" />
+            <text x="12" y="22" class="node-step-num">2b · rag_node</text>
+            <text x="12" y="42" class="node-title">FAQ / Price RAG</text>
+            <text x="12" y="59" class="node-status-txt" id="nst-rag_node">idle</text>
+            <circle cx="128" cy="18" r="5" class="node-dot" />
+          </g>
+
+          <!-- DECISION AGENT -->
+          <g class="dag-node" id="node-decision_agent" data-node="decision_agent" transform="translate(562, 110)">
+            <rect width="150" height="76" rx="12" class="node-box" />
+            <text x="12" y="22" class="node-step-num">3 · decision_agent</text>
+            <text x="12" y="42" class="node-title">Rules &amp; Slot Booking</text>
+            <text x="12" y="60" class="node-status-txt" id="nst-decision_agent">idle</text>
+            <circle cx="134" cy="18" r="5" class="node-dot" />
+          </g>
+
+          <!-- HUMAN HANDOFF -->
+          <g class="dag-node" id="node-human_handoff" data-node="human_handoff" transform="translate(756, 38)">
+            <rect width="148" height="76" rx="12" class="node-box" />
+            <text x="12" y="22" class="node-step-num">4 · human_handoff</text>
+            <text x="12" y="42" class="node-title">Escalation Ticket</text>
+            <text x="12" y="60" class="node-status-txt" id="nst-human_handoff">idle</text>
+            <circle cx="132" cy="18" r="5" class="node-dot" />
+          </g>
+
+          <!-- END -->
+          <g class="dag-node" id="node-END" data-node="END" transform="translate(826, 168)">
+            <rect width="74" height="50" rx="25" class="node-pill-end" />
+            <text x="37" y="30" text-anchor="middle" class="node-end-txt">END</text>
+          </g>
+
+          <!-- BOTTOM CAPTION -->
+          <rect x="12" y="236" width="896" height="30" rx="7" fill="#f1f5f9" stroke="#e2e8f0" />
+          <text x="26" y="255" class="graph-legend-txt" id="nodeTooltipTxt">
+            Click any node above to inspect its role &amp; live output. Active edges animate as each step executes.
+          </text>
+        </svg>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="trace">Live Trace &amp; JSON</button>
+        <button class="tab" data-tab="schedule">Schedule &amp; Waitlist</button>
+        <button class="tab" data-tab="handoffs">Human Handoffs <span class="tab-count" id="handoffTabCount">0</span></button>
+        <button class="tab" data-tab="db">DB &amp; Mongo Docs</button>
+        <button class="tab" data-tab="history">Call History <span class="tab-count" id="historyTabCount">0</span></button>
+      </nav>
+
+      <div class="tab-panels">
+        <div class="tab-panel active" id="panel-trace">
+          <div id="traceContent" class="trace-content">
+            <div class="empty-panel">
+              Start a call on the left or click one of the <strong>8 Test Cases</strong> to watch the real LangGraph nodes fire live here — complete with <code>ExtractedDetails</code> JSON, RAG similarity scores, slot booking decisions, and handoff tickets.
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-schedule">
+          <div class="panel-section">
+            <div class="panel-section-head">
+              <h3>Tomorrow's Technician Capacity Matrix (Zero Double Bookings)</h3>
+              <span class="mini-legend">
+                <i class="lg lg-free"></i>Open
+                <i class="lg lg-sched"></i>Scheduled
+                <i class="lg lg-conf"></i>Confirmed
+                <i class="lg lg-wl"></i>Waitlist
+                <i class="lg lg-esc"></i>Hold / Escalated
+              </span>
+            </div>
+            <div id="slotMatrixWrap"></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-head">
+              <h3>Waiting List (Priority Order)</h3>
+              <button class="btn btn-sm btn-outline" id="btnWaitlistInner">Run Waitlist Fill</button>
+            </div>
+            <div id="waitlistWrap"></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-head">
+              <h3>Final Schedule (<code>final_schedule</code> Mirror)</h3>
+            </div>
+            <div id="finalScheduleWrap"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-handoffs">
+          <div class="panel-section">
+            <div class="panel-section-head">
+              <h3>MongoDB Query: <code>agent_decision_logs.find({ human_handoff: true })</code></h3>
+            </div>
+            <div id="handoffsWrap"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-db">
+          <div class="panel-section">
+            <div class="panel-section-head">
+              <h3>All 10 Visits &amp; Customer DND Status (PostgreSQL / SQLite Mirror)</h3>
+            </div>
+            <div id="visitsTableWrap"></div>
+          </div>
+          <div class="panel-section">
+            <div class="panel-section-head">
+              <h3>MongoDB 3-Collection Snapshot (Selected Call)</h3>
+              <button class="btn btn-sm btn-ghost" id="btnCopyMongo">Copy JSON</button>
+            </div>
+            <pre class="json-block" id="mongoDocsBlock">{ "note": "Run any call to inspect its transcript, extracted_json, and agent_decision_logs documents." }</pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-history">
+          <div class="panel-section">
+            <div class="panel-section-head">
+              <h3>Session Call History (click any row to inspect its trace)</h3>
+            </div>
+            <div id="historyWrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

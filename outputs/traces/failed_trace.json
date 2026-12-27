@@ -1,0 +1,14 @@
+{
+  "trace_type": "failed",
+  "status": "error",
+  "timestamp": "2026-12-27T06:10:10.959928+00:00",
+  "langsmith_project": "voice-ai-repair-agent",
+  "live_uploaded": true,
+  "run_id": "trace-failed-001",
+  "visit_id": "VIS-005",
+  "failed_node": "detail_agent",
+  "error_type": "RuntimeError",
+  "error_message": "Simulated LLM provider failure: 504 Gateway Timeout while extracting structured JSON for visit VIS-005",
+  "mitigation_in_production": "Retry with exponential backoff (2 attempts) -> fallback to secondary LLM provider -> if still failing, route visit to human_handoff queue without dropping the call response.",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\rohit\\assignment\\scripts\\generate_langsmith_traces.py\", line 107, in main\n    run_single_interaction(\n  File \"C:\\Users\\rohit\\assignment\\src\\voice_agent\\runner.py\", line 161, in run_single_interaction\n    final_state = graph.invoke(initial_state, config=config)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rohit\\assignment\\.venv\\Lib\\site-packages\\langgraph\\pregel\\main.py\", line 4078, in invoke\n    for chunk in self.stream(\n                 ^^^^^^^^^^^^\n  File \"C:\\Users\\rohit\\assignment\\.venv\\Lib\\site-packages\\langgraph\\pregel\\main.py\", line 3126, in stream\n    for _ in runner.tick(\n             ^^^^^^^^^^^^\n  File \"C:\\Users\\rohit\\assignment\\.venv\\Lib\\site-packages\\langgraph\\pregel\\_runner.py\", line 215, in tick\n    run_with_retry(\n  File \"C:\\Users\\rohit\\assignment\\.venv\\Lib\\site-packages\\langgraph\\pregel\\_retry.py\", line 626, in run_with_retry\n    return task.proc.invoke(task.input, config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rohit\\assignment\\.venv\\Lib\\site-packages\\langgraph\\_internal\\_runnable.py\", line 788, in invoke\n    input = context.run(step.invoke, input, config, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rohit\\assignment\\.venv\\Lib\\site-packages\\langgraph\\_internal\\_runnable.py\", line 476, in invoke\n    ret = self.func(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rohit\\assignment\\src\\voice_agent\\agents\\detail_agent.py\", line 269, in __call__\n    raise RuntimeError(\nRuntimeError: Simulated LLM provider failure: 504 Gateway Timeout while extracting structured JSON for visit VIS-005\nDuring task with name 'detail_agent' and id 'ad3fec58-6ef4-a6bd-d79c-24e1c09b978a'\n"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "call_id": "CALL-VIS-008-08",
+    "visit_id": "VIS-008",
+    "customer_id": "CUST-008",
+    "decision_status": "escalated_urgent",
+    "handoff_priority": "P0_URGENT",
+    "handoff_category": "safety_hazard",
+    "rag_answered": null,
+    "decision_reason": "Escalated immediately (P0): customer reported a burning smell/safety hazard; advised to unplug appliance and held for urgent human safety dispatch.",
+    "created_at": "2026-12-27T06:05:19.912475+00:00"
+  },
+  {
+    "call_id": "CALL-VIS-009-09",
+    "visit_id": "VIS-009",
+    "customer_id": "CUST-009",
+    "decision_status": "human_handoff",
+    "handoff_priority": "P2_CLARIFY",
+    "handoff_category": "ambiguous_slot",
+    "rag_answered": null,
+    "decision_reason": "Sent to human for slot clarification: time preference 'Come sometime after lunch, maybe' is ambiguous; did not guess or auto-book a technician.",
+    "created_at": "2026-12-27T06:05:25.983505+00:00"
+  },
+  {
+    "call_id": "CALL-VIS-004-04",
+    "visit_id": "VIS-004",
+    "customer_id": "CUST-004",
+    "decision_status": "cancelled_retracted",
+    "handoff_priority": "P2_CLARIFY",
+    "handoff_category": "retracted_confirmation",
+    "rag_answered": null,
+    "decision_reason": "Overrode earlier DTMF 1 confirmation because customer said they will not be home; freed TECH-02 at 11:00-13:00 for waitlist and flagged human rebook follow-up.",
+    "created_at": "2026-12-27T06:04:01.180606+00:00"
+  },
+  {
+    "call_id": "CALL-VIS-007-07",
+    "visit_id": "VIS-007",
+    "customer_id": "CUST-007",
+    "decision_status": "no_answer_retry",
+    "handoff_priority": "P3_CALLBACK",
+    "handoff_category": "no_answer",
+    "rag_answered": null,
+    "decision_reason": "Did not dispatch technician for 14:00-16:00: customer did not answer; logged no_answer and queued SMS/human retry callback.",
+    "created_at": "2026-12-27T06:04:37.339859+00:00"
+  },
+  {
+    "call_id": "CALL-VIS-006-06",
+    "visit_id": "VIS-006",
+    "customer_id": "CUST-006",
+    "decision_status": "wrong_key_retry",
+    "handoff_priority": "P3_CALLBACK",
+    "handoff_category": "wrong_key",
+    "rag_answered": null,
+    "decision_reason": "Saved wrong_key input '7'; did not confirm slot blindly and flagged visit for retry/human callback.",
+    "created_at": "2026-12-27T06:04:37.306502+00:00"
+  },
+  {
+    "call_id": "CALL-VIS-010-10",
+    "visit_id": "VIS-010",
+    "customer_id": "CUST-010",
+    "decision_status": "dnd_opt_out",
+    "handoff_priority": "P4_COMPLIANCE",
+    "handoff_category": "dnd_opt_out",
+    "rag_answered": false,
+    "decision_reason": "Customer requested Do Not Call; marked DND in PostgreSQL, stopped outreach, and released slot for admin/waitlist.",
+    "created_at": "2026-12-27T06:05:32.280596+00:00"
+  }
+]

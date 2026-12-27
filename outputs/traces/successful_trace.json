@@ -1,0 +1,112 @@
+{
+  "trace_type": "success",
+  "status": "completed",
+  "timestamp": "2026-12-27T06:10:10.601066+00:00",
+  "langsmith_project": "voice-ai-repair-agent",
+  "live_uploaded": true,
+  "run_id": "trace-success-001",
+  "visit_id": "VIS-001",
+  "call_outcome": "confirmed",
+  "extracted_details": {
+    "language": "en",
+    "appliance_problem": null,
+    "address_landmark": null,
+    "preferred_slot": "09:00-11:00",
+    "time_preference_raw": "9 to 11",
+    "slot_ambiguous": false,
+    "override_intent": "none",
+    "customer_unavailable": false,
+    "do_not_call": false,
+    "urgency": "normal",
+    "safety_hazard": false,
+    "hazard_reason": null,
+    "customer_question": "is there a warranty on repairs?",
+    "confidence": 0.9,
+    "needs_clarification": false
+  },
+  "rag_result": {
+    "question": "is there a warranty on repairs?",
+    "answered": true,
+    "answer": "Yes, there is a 30-day service warranty.",
+    "sources": [
+      "faq.md::Service Warranty"
+    ],
+    "top_score": 0.3862,
+    "escalate_to_human": false
+  },
+  "decision_result": {
+    "decision_status": "confirmed",
+    "assigned_technician_id": "TECH-01",
+    "assigned_technician_name": "Rajesh Kumar",
+    "assigned_slot": "09:00-11:00",
+    "slot_freed": false,
+    "human_handoff": false,
+    "handoff_priority": null,
+    "handoff_category": null,
+    "alternative_slots": [],
+    "decision_reason": "Confirmed with Rajesh Kumar (TECH-01) at 09:00-11:00; appliance problem, landmark, and slot are clear and skill matches AC. FAQ question answered via RAG.",
+    "customer_reply": "Your AC visit is confirmed for tomorrow 09:00-11:00 with technician Rajesh Kumar. Regarding your question: Yes, there is a 30-day service warranty.",
+    "waitlist_promotions": []
+  },
+  "audit_events": [
+    {
+      "node": "calling_agent",
+      "event": "confirmed",
+      "visit_id": "VIS-001",
+      "raw_dtmf": "1"
+    },
+    {
+      "node": "detail_agent",
+      "event": "extracted_json",
+      "mode": "llm:ollama",
+      "language": "en",
+      "preferred_slot": "09:00-11:00",
+      "override_intent": "none",
+      "safety_hazard": false,
+      "do_not_call": false,
+      "has_question": true
+    },
+    {
+      "node": "rag_node",
+      "event": "rag_answered",
+      "question": "is there a warranty on repairs?",
+      "top_score": 0.3862,
+      "sources": [
+        "faq.md::Service Warranty"
+      ],
+      "escalate_to_human": false
+    },
+    {
+      "node": "decision_agent",
+      "event": "confirmed",
+      "human_handoff": false,
+      "reason": "Confirmed with Rajesh Kumar (TECH-01) at 09:00-11:00; appliance problem, landmark, and slot are clear and skill matches AC. FAQ question answered via RAG."
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello Priya Sharma, Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "speaker": "customer_dtmf",
+      "text": "Pressed 1"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you for confirming tomorrow's visit. Please share the appliance problem, a nearby address landmark, and your preferred time slot (in Hindi or English)."
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes confirmed. My AC is not cooling and water is dripping inside. Landmark: opposite Jayanagar BDA Complex. 9 to 11 AM works well. Also, is there a warranty on repairs?"
+    },
+    {
+      "speaker": "rag_lookup",
+      "text": "Q: is there a warranty on repairs? | Answered=True | A: Yes, there is a 30-day service warranty."
+    },
+    {
+      "speaker": "agent",
+      "text": "Your AC visit is confirmed for tomorrow 09:00-11:00 with technician Rajesh Kumar. Regarding your question: Yes, there is a 30-day service warranty."
+    }
+  ]
+}

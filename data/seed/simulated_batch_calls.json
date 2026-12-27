@@ -1,0 +1,72 @@
+[
+  {
+    "visit_id": "VIS-001",
+    "description": "Happy path English confirmation with FAQ warranty question (RAG answers)",
+    "answered": true,
+    "dtmf_input": "1",
+    "customer_message": "Yes confirmed. My AC is not cooling and water is dripping inside. Landmark: opposite Jayanagar BDA Complex. 9 to 11 AM works well. Also, is there a warranty on repairs?"
+  },
+  {
+    "visit_id": "VIS-002",
+    "description": "Happy path Hindi (Devanagari) confirmation",
+    "answered": true,
+    "dtmf_input": "1",
+    "customer_message": "मेरे वॉटर प्यूरीफायर से पानी टपक रहा है। पता लैंडमार्क: शिव मंदिर के पास, गेट 2। सुबह 9 से 11 बजे ठीक रहेगा।"
+  },
+  {
+    "visit_id": "VIS-003",
+    "description": "Customer cancels via DTMF 2 (frees TECH-01 11:00-13:00 for waitlist)",
+    "answered": true,
+    "dtmf_input": "2",
+    "customer_message": "I am travelling tomorrow, please cancel."
+  },
+  {
+    "visit_id": "VIS-004",
+    "description": "Test Case 3: Presses 1, then retracts saying not home (frees TECH-02 11:00-13:00)",
+    "answered": true,
+    "dtmf_input": "1",
+    "customer_message": "Actually, I will not be home tomorrow."
+  },
+  {
+    "visit_id": "VIS-005",
+    "description": "Happy path Hinglish confirmation",
+    "answered": true,
+    "dtmf_input": "1",
+    "customer_message": "AC cooling bilkul nahi kar raha hai, Indiranagar Metro station ke paas, 11 se 1 baje aa jaiye."
+  },
+  {
+    "visit_id": "VIS-006",
+    "description": "Test Case 1: Wrong DTMF key (presses 7)",
+    "answered": true,
+    "dtmf_input": "7",
+    "customer_message": ""
+  },
+  {
+    "visit_id": "VIS-007",
+    "description": "Test Case 2: Customer does not answer",
+    "answered": false,
+    "dtmf_input": null,
+    "customer_message": ""
+  },
+  {
+    "visit_id": "VIS-008",
+    "description": "Test Case 6: Urgent burning smell safety hazard",
+    "answered": true,
+    "dtmf_input": "1",
+    "customer_message": "There is a burning smell coming from the microwave whenever I switch it on. Landmark: near MG Road Metro gate 3, 2 to 4 PM."
+  },
+  {
+    "visit_id": "VIS-009",
+    "description": "Test Case 4: Ambiguous reschedule window",
+    "answered": true,
+    "dtmf_input": "3",
+    "customer_message": "Come sometime after lunch, maybe. AC filter cleaning needed, near Koramangala BDA park."
+  },
+  {
+    "visit_id": "VIS-010",
+    "description": "Test Case 8: Do not call opt-out",
+    "answered": true,
+    "dtmf_input": "1",
+    "customer_message": "Do not call me again."
+  }
+]

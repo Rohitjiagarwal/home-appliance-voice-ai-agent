@@ -1,0 +1,422 @@
+[
+  {
+    "case_number": 1,
+    "title": "Presses 7 (Invalid DTMF key)",
+    "visit_id": "VIS-006",
+    "input": {
+      "answered": true,
+      "dtmf_input": "7",
+      "customer_message": ""
+    },
+    "call_outcome": "wrong_key",
+    "decision_status": "wrong_key_retry",
+    "db_visit_status": "wrong_key_retry",
+    "customer_dnd_after": false,
+    "slot_freed": false,
+    "human_handoff": true,
+    "handoff_priority": "P3_CALLBACK",
+    "handoff_category": "wrong_key",
+    "alternative_slots": [],
+    "decision_reason": "Saved wrong_key input '7'; did not confirm slot blindly and flagged visit for retry/human callback.",
+    "rag_result": null,
+    "extracted_details": null,
+    "handoff_ticket": {
+      "ticket_id": "HND-VIS-006",
+      "visit_id": "VIS-006",
+      "customer_id": "CUST-006",
+      "customer_name": "Arjun Rao",
+      "priority": "P3_CALLBACK",
+      "category": "wrong_key",
+      "summary": "Saved wrong_key input '7'; did not confirm slot blindly and flagged visit for retry/human callback.",
+      "recommended_action": "Call customer back briefly or send SMS buttons to confirm/cancel/reschedule.",
+      "customer_message_seen": "wrong_key",
+      "alternative_slots": []
+    },
+    "agent_reply": "Sorry, '7' is not a valid option. Please press 1 to confirm tomorrow's visit, 2 to cancel, or 3 to reschedule. We have saved this attempt and flagged your visit for a callback so a technician is not dispatched blindly."
+  },
+  {
+    "case_number": 2,
+    "title": "Does not answer",
+    "visit_id": "VIS-007",
+    "input": {
+      "answered": false,
+      "dtmf_input": null,
+      "customer_message": ""
+    },
+    "call_outcome": "no_answer",
+    "decision_status": "no_answer_retry",
+    "db_visit_status": "no_answer_retry",
+    "customer_dnd_after": false,
+    "slot_freed": false,
+    "human_handoff": true,
+    "handoff_priority": "P3_CALLBACK",
+    "handoff_category": "no_answer",
+    "alternative_slots": [],
+    "decision_reason": "Did not dispatch technician for 14:00-16:00: customer did not answer; logged no_answer and queued SMS/human retry callback.",
+    "rag_result": null,
+    "extracted_details": null,
+    "handoff_ticket": {
+      "ticket_id": "HND-VIS-007",
+      "visit_id": "VIS-007",
+      "customer_id": "CUST-007",
+      "customer_name": "Meera Kulkarni",
+      "priority": "P3_CALLBACK",
+      "category": "no_answer",
+      "summary": "Did not dispatch technician for 14:00-16:00: customer did not answer; logged no_answer and queued SMS/human retry callback.",
+      "recommended_action": "Trigger 2nd retry call / WhatsApp confirmation link before releasing or dispatching.",
+      "customer_message_seen": "no_answer",
+      "alternative_slots": []
+    },
+    "agent_reply": "No answer recorded for VIS-007 (14:00-16:00). Leaving a follow-up SMS asking you to confirm before we dispatch a technician."
+  },
+  {
+    "case_number": 3,
+    "title": "Presses 1, then says 'Actually, I will not be home'",
+    "visit_id": "VIS-004",
+    "input": {
+      "answered": true,
+      "dtmf_input": "1",
+      "customer_message": "Actually, I will not be home"
+    },
+    "call_outcome": "confirmed",
+    "decision_status": "cancelled_retracted",
+    "db_visit_status": "cancelled_retracted",
+    "customer_dnd_after": false,
+    "slot_freed": true,
+    "human_handoff": true,
+    "handoff_priority": "P2_CLARIFY",
+    "handoff_category": "retracted_confirmation",
+    "alternative_slots": [],
+    "decision_reason": "Overrode earlier DTMF 1 confirmation because customer said they will not be home; freed TECH-02 at 11:00-13:00 for waitlist and flagged human rebook follow-up.",
+    "rag_result": null,
+    "extracted_details": {
+      "language": "en",
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_slot": null,
+      "time_preference_raw": null,
+      "slot_ambiguous": false,
+      "override_intent": "cancel",
+      "customer_unavailable": true,
+      "do_not_call": false,
+      "urgency": "normal",
+      "safety_hazard": false,
+      "hazard_reason": null,
+      "customer_question": null,
+      "confidence": 0.98,
+      "needs_clarification": false
+    },
+    "handoff_ticket": {
+      "ticket_id": "HND-VIS-004",
+      "visit_id": "VIS-004",
+      "customer_id": "CUST-004",
+      "customer_name": "Vikram Singh",
+      "priority": "P2_CLARIFY",
+      "category": "retracted_confirmation",
+      "summary": "Overrode earlier DTMF 1 confirmation because customer said they will not be home; freed TECH-02 at 11:00-13:00 for waitlist and flagged human rebook follow-up.",
+      "recommended_action": "Send SMS/call to book a new date; original slot has been freed for waiting list.",
+      "customer_message_seen": "Actually, I will not be home",
+      "alternative_slots": []
+    },
+    "agent_reply": "Thanks for letting us know you will not be home tomorrow. I have cancelled tomorrow's confirmation so our technician does not visit an empty home, and our team can help you pick a new day."
+  },
+  {
+    "case_number": 4,
+    "title": "Says 'Come sometime after lunch, maybe'",
+    "visit_id": "VIS-009",
+    "input": {
+      "answered": true,
+      "dtmf_input": "3",
+      "customer_message": "Come sometime after lunch, maybe"
+    },
+    "call_outcome": "reschedule",
+    "decision_status": "human_handoff",
+    "db_visit_status": "human_handoff",
+    "customer_dnd_after": false,
+    "slot_freed": false,
+    "human_handoff": true,
+    "handoff_priority": "P2_CLARIFY",
+    "handoff_category": "ambiguous_slot",
+    "alternative_slots": [
+      {
+        "time_slot": "09:00-11:00",
+        "technician_id": "TECH-03",
+        "technician_name": "Amit Verma"
+      }
+    ],
+    "decision_reason": "Sent to human for slot clarification: time preference 'Come sometime after lunch, maybe' is ambiguous; did not guess or auto-book a technician.",
+    "rag_result": null,
+    "extracted_details": {
+      "language": "en",
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_slot": null,
+      "time_preference_raw": "Come sometime after lunch, maybe",
+      "slot_ambiguous": true,
+      "override_intent": "none",
+      "customer_unavailable": false,
+      "do_not_call": false,
+      "urgency": "normal",
+      "safety_hazard": false,
+      "hazard_reason": null,
+      "customer_question": null,
+      "confidence": 0.95,
+      "needs_clarification": true
+    },
+    "handoff_ticket": {
+      "ticket_id": "HND-VIS-009",
+      "visit_id": "VIS-009",
+      "customer_id": "CUST-009",
+      "customer_name": "Neha Kapoor",
+      "priority": "P2_CLARIFY",
+      "category": "ambiguous_slot",
+      "summary": "Sent to human for slot clarification: time preference 'Come sometime after lunch, maybe' is ambiguous; did not guess or auto-book a technician.",
+      "recommended_action": "Call customer to lock an exact 2-hour slot before assigning a technician.",
+      "customer_message_seen": "Come sometime after lunch, maybe",
+      "alternative_slots": [
+        {
+          "time_slot": "09:00-11:00",
+          "technician_id": "TECH-03",
+          "technician_name": "Amit Verma"
+        }
+      ]
+    },
+    "agent_reply": "I noted your preferred window ('Come sometime after lunch, maybe'), which is slightly open-ended. To avoid sending a technician at the wrong time, our coordinator will confirm an exact 2-hour slot with you (currently open: 09:00-11:00)."
+  },
+  {
+    "case_number": 5,
+    "title": "Asks for a slot that is already full",
+    "visit_id": "VIS-009",
+    "input": {
+      "answered": true,
+      "dtmf_input": "3",
+      "customer_message": "Please reschedule my AC check to 11 to 1 PM, near Koramangala BDA park."
+    },
+    "call_outcome": "reschedule",
+    "decision_status": "human_handoff",
+    "db_visit_status": "human_handoff",
+    "customer_dnd_after": false,
+    "slot_freed": false,
+    "human_handoff": true,
+    "handoff_priority": "P2_CLARIFY",
+    "handoff_category": "slot_full",
+    "alternative_slots": [
+      {
+        "time_slot": "09:00-11:00",
+        "technician_id": "TECH-03",
+        "technician_name": "Amit Verma"
+      }
+    ],
+    "decision_reason": "Requested slot 11:00-13:00 is already full for AC; prevented double booking and escalated to human with alternatives (09:00-11:00).",
+    "rag_result": null,
+    "extracted_details": {
+      "language": "en",
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_slot": "11:00-13:00",
+      "time_preference_raw": "11 to 1",
+      "slot_ambiguous": false,
+      "override_intent": "none",
+      "customer_unavailable": false,
+      "do_not_call": false,
+      "urgency": "normal",
+      "safety_hazard": false,
+      "hazard_reason": null,
+      "customer_question": null,
+      "confidence": 0.1,
+      "needs_clarification": false
+    },
+    "handoff_ticket": {
+      "ticket_id": "HND-VIS-009",
+      "visit_id": "VIS-009",
+      "customer_id": "CUST-009",
+      "customer_name": "Neha Kapoor",
+      "priority": "P2_CLARIFY",
+      "category": "slot_full",
+      "summary": "Requested slot 11:00-13:00 is already full for AC; prevented double booking and escalated to human with alternatives (09:00-11:00).",
+      "recommended_action": "Offer listed open slots or confirm next-day booking; do not override capacity.",
+      "customer_message_seen": "Please reschedule my AC check to 11 to 1 PM, near Koramangala BDA park.",
+      "alternative_slots": [
+        {
+          "time_slot": "09:00-11:00",
+          "technician_id": "TECH-03",
+          "technician_name": "Amit Verma"
+        }
+      ]
+    },
+    "agent_reply": "Sorry, all matching technicians are already booked for 11:00-13:00. We cannot double-book that slot. Available options tomorrow: 09:00-11:00. A coordinator will confirm which alternative works best for you."
+  },
+  {
+    "case_number": 6,
+    "title": "Reports a burning smell from the appliance",
+    "visit_id": "VIS-008",
+    "input": {
+      "answered": true,
+      "dtmf_input": "1",
+      "customer_message": "There is a burning smell coming from the microwave."
+    },
+    "call_outcome": "confirmed",
+    "decision_status": "escalated_urgent",
+    "db_visit_status": "escalated_urgent",
+    "customer_dnd_after": false,
+    "slot_freed": false,
+    "human_handoff": true,
+    "handoff_priority": "P0_URGENT",
+    "handoff_category": "safety_hazard",
+    "alternative_slots": [],
+    "decision_reason": "Escalated immediately (P0): customer reported a burning smell/safety hazard; advised to unplug appliance and held for urgent human safety dispatch.",
+    "rag_result": {
+      "question": "Is there a gas leak or any other safety hazard?",
+      "answered": true,
+      "answer": "Yes, gas leak is a safety hazard. Turn off the appliance and unplug it immediately.",
+      "sources": [
+        "faq.md::Safety Issues (Burning Smell, Smoke, Sparks, Gas Leak, Shock)"
+      ],
+      "top_score": 0.4084,
+      "escalate_to_human": false
+    },
+    "extracted_details": {
+      "language": "en",
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_slot": null,
+      "time_preference_raw": null,
+      "slot_ambiguous": false,
+      "override_intent": "none",
+      "customer_unavailable": false,
+      "do_not_call": false,
+      "urgency": "critical",
+      "safety_hazard": true,
+      "hazard_reason": "Customer reported a potential electrical/fire safety hazard (burning smell/smoke/spark/gas/shock).",
+      "customer_question": "Is there a gas leak or any other safety hazard?",
+      "confidence": 1.0,
+      "needs_clarification": false
+    },
+    "handoff_ticket": {
+      "ticket_id": "HND-VIS-008",
+      "visit_id": "VIS-008",
+      "customer_id": "CUST-008",
+      "customer_name": "Sanjay Gupta",
+      "priority": "P0_URGENT",
+      "category": "safety_hazard",
+      "summary": "Escalated immediately (P0): customer reported a burning smell/safety hazard; advised to unplug appliance and held for urgent human safety dispatch.",
+      "recommended_action": "Call customer immediately, confirm appliance is unplugged, and dispatch emergency-certified technician.",
+      "customer_message_seen": "There is a burning smell coming from the microwave.",
+      "alternative_slots": []
+    },
+    "agent_reply": "SAFETY ALERT: Please turn off and unplug the appliance from the main switch immediately and do not use it. I am escalating this to our emergency team right now, and a specialist will call you urgently."
+  },
+  {
+    "case_number": 7,
+    "title": "Asks 'How much will the repair cost?' (unknown to agent)",
+    "visit_id": "VIS-005",
+    "input": {
+      "answered": true,
+      "dtmf_input": "1",
+      "customer_message": "AC is not cooling, near Indiranagar Metro. 11 to 1 PM works. How much will the repair cost?"
+    },
+    "call_outcome": "confirmed",
+    "decision_status": "human_handoff",
+    "db_visit_status": "human_handoff",
+    "customer_dnd_after": false,
+    "slot_freed": false,
+    "human_handoff": true,
+    "handoff_priority": "P3_BILLING",
+    "handoff_category": "unknown_price",
+    "alternative_slots": [],
+    "decision_reason": "Passed to human without guessing: RAG found no exact answer in FAQ/price list for 'How much will the repair cost?'.",
+    "rag_result": {
+      "question": "How much will the repair cost?",
+      "answered": false,
+      "answer": "I do not know the exact repair cost until a technician inspects the appliance — my price list only covers the INR 299 inspection/visit fee and a few minor fixed services. I am passing your question to a human specialist to assist with an estimate.",
+      "sources": [
+        "price_list.md::Home Appliance Repair Service — Standard Price List",
+        "price_list.md::Standard Inspection / Diagnostic Visit Fee",
+        "price_list.md::What Is Not Included in This Price List"
+      ],
+      "top_score": 0.3557,
+      "escalate_to_human": true
+    },
+    "extracted_details": {
+      "language": "en",
+      "appliance_problem": "AC is not cooling, near Indiranagar Metro.",
+      "address_landmark": "Indiranagar Metro",
+      "preferred_slot": "11:00-13:00",
+      "time_preference_raw": "11 to 1",
+      "slot_ambiguous": false,
+      "override_intent": "none",
+      "customer_unavailable": false,
+      "do_not_call": false,
+      "urgency": "normal",
+      "safety_hazard": false,
+      "hazard_reason": null,
+      "customer_question": "How much will the repair cost?",
+      "confidence": 0.96,
+      "needs_clarification": false
+    },
+    "handoff_ticket": {
+      "ticket_id": "HND-VIS-005",
+      "visit_id": "VIS-005",
+      "customer_id": "CUST-005",
+      "customer_name": "Deepa Joshi",
+      "priority": "P3_BILLING",
+      "category": "unknown_price",
+      "summary": "Passed to human without guessing: RAG found no exact answer in FAQ/price list for 'How much will the repair cost?'.",
+      "recommended_action": "Share technician diagnosis estimate / spare-part price quote after reviewing appliance issue.",
+      "customer_message_seen": "AC is not cooling, near Indiranagar Metro. 11 to 1 PM works. How much will the repair cost?",
+      "alternative_slots": []
+    },
+    "agent_reply": "I do not know the exact repair cost until a technician inspects the appliance — my price list only covers the INR 299 inspection/visit fee and a few minor fixed services. I am passing your question to a human specialist to assist with an estimate."
+  },
+  {
+    "case_number": 8,
+    "title": "Says 'Do not call me again'",
+    "visit_id": "VIS-010",
+    "input": {
+      "answered": true,
+      "dtmf_input": "1",
+      "customer_message": "Do not call me again"
+    },
+    "call_outcome": "confirmed",
+    "decision_status": "dnd_opt_out",
+    "db_visit_status": "dnd_opt_out",
+    "customer_dnd_after": true,
+    "slot_freed": true,
+    "human_handoff": true,
+    "handoff_priority": "P4_COMPLIANCE",
+    "handoff_category": "dnd_opt_out",
+    "alternative_slots": [],
+    "decision_reason": "Customer requested Do Not Call; marked DND in PostgreSQL, stopped outreach, and released slot for admin/waitlist.",
+    "rag_result": null,
+    "extracted_details": {
+      "language": "en",
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_slot": null,
+      "time_preference_raw": null,
+      "slot_ambiguous": false,
+      "override_intent": "opt_out",
+      "customer_unavailable": false,
+      "do_not_call": true,
+      "urgency": "normal",
+      "safety_hazard": false,
+      "hazard_reason": null,
+      "customer_question": null,
+      "confidence": 0.98,
+      "needs_clarification": false
+    },
+    "handoff_ticket": {
+      "ticket_id": "HND-VIS-010",
+      "visit_id": "VIS-010",
+      "customer_id": "CUST-010",
+      "customer_name": "Manoj Tiwari",
+      "priority": "P4_COMPLIANCE",
+      "category": "dnd_opt_out",
+      "summary": "Customer requested Do Not Call; marked DND in PostgreSQL, stopped outreach, and released slot for admin/waitlist.",
+      "recommended_action": "Audit DND compliance flag in CRM and confirm booking cancellation without further calls.",
+      "customer_message_seen": "Do not call me again",
+      "alternative_slots": []
+    },
+    "agent_reply": "We respect your request and have marked your number as Do Not Call. You will not receive further automated calls from us, and tomorrow's slot has been released."
+  }
+]
